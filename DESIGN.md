@@ -104,7 +104,8 @@ The hackathon result page had a "Share Itinerary" button with no click handler, 
 ### A lint dependency advisory Dependabot could not fix
 
 In November 2026, Dependabot raised an alert for `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249), pulled in by `@typescript-eslint/typescript-estree`, and its automatic security update failed with `security_update_not_possible`, because the first fixed version, 11.0.1, is outside the `^10.2.2` range that package declares.
-typescript-estree only calls the CommonJS `minimatch()` export, which 11.x keeps, so [#8](https://github.com/hskl18/Tripemini/pull/8) forces that copy to 11.0.5 with a pnpm override and removes the audit exception that had covered it.
+[#8](https://github.com/hskl18/Tripemini/pull/8) replaced the audit exception with a pnpm override because typescript-estree uses the CommonJS `minimatch()` export, which 11.x keeps.
+The override in `pnpm-workspace.yaml` now selects 11.0.25 to cover GHSA-p9q2-3w37-w9wr.
 
 ### The itinerary step failed on every request
 
